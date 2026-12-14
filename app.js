@@ -390,7 +390,11 @@ views.timeline = () => head("Publication timeline", "When significant public evi
     ["2026-12-12","Russo brothers say surprises remain","GamesRadar reports the directors saying the film still contains unannounced characters and other surprises.","Interview report",""],
     ["2026-12-11","Joe Russo offers “World Heart” as a two-word clue","In an interview, Russo gives the phrase when asked for a clue that will only make sense after viewing.","Director interview",""],
     ["2026-12-13","The Russos discuss script-access limits","A new interview describes Marvel’s spoiler controls and says cast members do not receive the full script.","Director interview",""],
-    ["2026-12-14","Downey explains the function of Doom’s mask","He describes the mask as a filter between Victor and the audience’s memory of Tony Stark.","Cast interview",""]
+    ["2026-12-14","Downey explains the function of Doom’s mask","He describes the mask as a filter between Victor and the audience’s memory of Tony Stark.","Cast interview",""],
+    ["2026-09-25","Feige hints Yelena may anchor Doomsday","Vanity Fair’s Pugh profile describes Yelena as a narrative anchor for the large ensemble.","Executive interview",""],
+    ["2026-12-08","Kirby identifies Malice as a reference for Sue","The actor connects Sue’s experiences in First Steps to fearlessness and mentions the 1985 comic persona.","Cast interview",""],
+    ["2026-12-09","Downey describes Doom’s isolation","He compares Doom with Darth Vader and contrasts the character’s isolation with Tony Stark’s public persona.","Cast interview",""],
+    ["2026-12-13","The Russos explain Doom’s difference from Thanos","The directors describe Doom as self-serving and internally wounded rather than mission-driven.","Director interview",""]
   ].sort((a,b)=>a[0].localeCompare(b[0])).map(x => '<li class="' + x[4] + '"><time>' + fmt(x[0]) + '</time><h3>' + x[1] + '</h3><p>' + red(x[2], true) + '</p><span class="st ' + (x[4] ? "confirmed" : "supported") + '">' + x[3] + '</span></li>').join("") + '</ol>';
 
 views["leak-lab"] = () => head("Leak lab","A provenance audit of the full-plot versions: who claims to know, what their documents actually are, and which parts have independent support.") +
@@ -425,7 +429,7 @@ const R_MEDIA_SOURCE = "https://movies.disney.com/avengers-doomsday";
 const R_mediaCard = (m,n) => '<a class="media-card media-card--' + (n%3+1) + '" href="' + R_e(m.src) + '" target="_blank" rel="noopener noreferrer"><img src="' + R_e(m.src) + '" alt="' + R_e(m.alt) + '" loading="lazy" decoding="async"><span class="media-card__shade"></span><span class="media-card__meta"><small>' + R_e(m.kind) + '</small><b>' + R_e(m.title) + '</b><span>' + R_e(m.caption) + '</span></span><span class="media-card__open" aria-hidden="true">↗</span></a>';
 
 views[""] = () => {
-  const picks = ["doom-campaign","world-heart","leak-audit","sue-history","loki-steve","witches"].map(slug => IV.find(v => v.slug === slug)).filter(Boolean);
+  const picks = ["doom-campaign","world-heart","leak-audit","sue-malice","yelena-anchor","doom-ego"].map(slug => IV.find(v => v.slug === slug)).filter(Boolean);
   const artwork = [R_MEDIA[1],R_MEDIA[2],R_MEDIA[5]];
   const hero = [
     '<section class="doom-hero"><img class="doom-hero__image" src="', R_e(R_MEDIA[0].src), '" alt="" fetchpriority="high">',
@@ -440,7 +444,7 @@ views[""] = () => {
     '<div class="screening-clock__foot"><span>01:00 PM</span><span>UTC +05:30</span></div></div></div>',
     '<div class="doom-hero__edition">THE MULTIVERSE FILES <span>VOL. 01</span></div><div class="doom-hero__vertical">VICTOR VON DOOM / THE COMING COLLISION</div></section>'
   ].join("");
-  const ticker = '<div class="intel-ticker"><span class="intel-ticker__live"></span><b>INTELLIGENCE UPDATE</b><span>36 RECORDS</span><i></i><span>13 INVESTIGATION FILES</span><i></i><span>29 SOURCES</span><i></i><span>LAST REVIEWED 14 DEC 2026</span></div>';
+  const ticker = '<div class="intel-ticker"><span class="intel-ticker__live"></span><b>INTELLIGENCE UPDATE</b><span>40 RECORDS</span><i></i><span>16 INVESTIGATION FILES</span><i></i><span>35 SOURCES</span><i></i><span>LAST REVIEWED 14 DEC 2026</span></div>';
   const feature = [
     '<section class="home-feature"><div class="home-feature__image"><img src="',R_e(R_MEDIA[4].src),'" alt="Official Avengers: Doomsday Doctor Doom poster" loading="lazy"><span>PRIMARY THREAT / SUBJECT 001</span></div>',
     '<div class="home-feature__copy"><div class="eyebrow">LEAD INVESTIGATION / DD-018</div><h2>DOOM IS NOT<br>GATHERING AN ARMY.<br><em>HE IS CLEARING THE BOARD.</em></h2>',
