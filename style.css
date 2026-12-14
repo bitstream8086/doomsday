@@ -484,3 +484,54 @@ footer.site-footer{padding:2rem max(1.5rem,calc((100vw - 86rem)/2 + 2rem));backg
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+
+/* Leak Lab: source provenance as an editorial feature, not a rumour wall */
+.leak-verdict{
+  display:grid;grid-template-columns:minmax(0,1fr) 12rem;gap:2rem;align-items:center;
+  margin:2rem 0;padding:1.5rem 1.7rem;border:1px solid rgba(194,164,108,.48);
+  border-left:3px solid var(--doom);background:linear-gradient(115deg,#16231a,#0b100d 68%);
+}
+.leak-verdict h2{margin:.45rem 0 .65rem;font:600 clamp(1.7rem,3vw,2.4rem)/1.1 var(--serif)}
+.leak-verdict p{max-width:52rem;color:#b4c0b6;margin:0;line-height:1.7}
+.leak-verdict__score{border-left:1px solid var(--rule);padding-left:1.2rem}
+.leak-verdict__score b{display:block;color:var(--amber);font:600 2rem var(--mono);letter-spacing:.08em}
+.leak-verdict__score span{display:block;color:var(--ash);font:500 .65rem/1.5 var(--mono);text-transform:uppercase}
+.provenance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1.2rem 0 2rem}
+.provenance-card{padding:1.25rem;border:1px solid var(--rule);background:linear-gradient(145deg,#131d16,#0a100c)}
+.provenance-card h3{font:600 1.35rem var(--serif);margin:.55rem 0}
+.provenance-card p{color:#aeb9b0;font-size:.88rem;line-height:1.7}
+.provenance-card a{color:var(--doom);font:500 .67rem var(--mono);text-decoration:none}
+.leak-overlap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.leak-overlap>div{padding:1rem;border:1px solid var(--rule);background:#0e1511}
+.leak-overlap b{font:500 .62rem var(--mono);color:var(--brass);letter-spacing:.1em}
+.leak-overlap p{min-height:5.6rem;color:#c5cec6;font-size:.84rem;line-height:1.6}
+.leak-overlap .st{font:500 .58rem var(--mono)}
+.leak-matrix{min-width:54rem}
+.leak-matrix th{color:var(--brass);font:500 .63rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.leak-matrix td{font-size:.83rem;line-height:1.55}
+.leak-matrix td:first-child{color:var(--paper);font-weight:600}
+.leak-matrix .st{white-space:normal;display:inline-block;max-width:12rem}
+.source-register{border-top-color:#35463b}
+.source-record{border-bottom-color:#2d3b32}
+.source-record h3{font-size:1.15rem}
+.source-record .eyebrow{font-size:.58rem}
+.dossier .source-line{margin-top:.55rem}
+.dossier .source-line a{font-size:.76rem}
+.assessment{background:linear-gradient(110deg,#17231a,#0d130f);border-left-color:var(--doom)}
+.assessment .eyebrow{color:var(--brass)}
+@media(max-width:900px){
+  .leak-overlap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .leak-verdict{grid-template-columns:1fr;gap:1rem;padding:1.1rem}
+  .leak-verdict__score{border-left:0;border-top:1px solid var(--rule);padding:1rem 0 0}
+  .provenance-grid{grid-template-columns:1fr}
+  .leak-overlap{grid-template-columns:1fr 1fr}
+  .leak-overlap p{min-height:0}
+  .leak-matrix{min-width:48rem}
+}
+@media(max-width:390px){
+  .leak-overlap{grid-template-columns:1fr}
+}
