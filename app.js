@@ -1,46 +1,13 @@
-/* ---------- CONTENT: edit this section to add entries ----------
-   x:1 marks placeholder entries. Delete the flag (and the text) once real research replaces them.
-   k = official | leak | report | rumour | evidence
+/* ---------- CONTENT: edit the researched records in R_DATA and R_IV below ----------
+   D and IV are initialised here for the original app structure, then populated
+   by the source-linked research layer before the final initial render.
+   k = official | report | evidence | theory | rumour | leak
    st = confirmed | supported | unverified | disputed | debunked | outdated
-   cr = credibility 1-5 | im = importance 1-4 | sp = spoiler */
-const D = [
- {id:'DD-001',k:'official',st:'confirmed',cr:5,im:3,sp:false,d:'2024-07-27',
-  t:'Robert Downey Jr. announced as Doctor Doom',
-  s:'Marvel Studios revealed the casting on stage at San Diego Comic-Con 2024. This is the official baseline every later claim is measured against.',
-  src:'Marvel Studios, Hall H panel',co:'Official announcement'},
- {id:'DD-002',k:'rumour',st:'unverified',cr:2,im:4,sp:true,d:'2026-01-12',x:1,inv:'doom-stark',
-  t:'Sample: claim about Doom and Tony Stark',
-  s:'Placeholder text for a spoiler-flagged claim. Click the bar to reveal it, or use the toggle in the header to reveal everything.',
-  src:'Original source goes here',co:'No independent corroboration yet'},
- {id:'DD-003',k:'leak',st:'disputed',cr:3,im:3,sp:true,d:'2026-02-03',x:1,
-  t:'Sample: set report with conflicting accounts',
-  s:'Placeholder. Disputed claims get a double border so they never read as settled either way.',
-  src:'Trade report, then contradicted by a second outlet',co:'One supporting, one contradicting'},
- {id:'DD-004',k:'report',st:'supported',cr:4,im:2,sp:false,d:'2026-03-18',x:1,
-  t:'Sample: independently reported production detail',
-  s:'Placeholder. Strongly supported means several genuinely independent credible reports, not ten sites repeating one.',
-  src:'Two outlets with separate sourcing',co:'2 independent reports'},
- {id:'DD-005',k:'evidence',st:'unverified',cr:2,im:3,sp:false,d:'2026-04-09',x:1,inv:'merch',
-  t:'Sample: merchandise imagery showing an unannounced character',
-  s:'Placeholder. Evidence records link to the claims they support or contradict.',
-  src:'Retail listing archived at the original URL',co:'Image only, no statement from Marvel'},
- {id:'DD-006',k:'rumour',st:'debunked',cr:1,im:2,sp:true,d:'2026-05-02',x:1,
-  t:'Sample: viral claim traced to a fabricated post',
-  s:'Placeholder. Debunked entries stay in the archive with their history so people can see how a rumour spread and died.',
-  src:'Anonymous post, no traceable origin',co:'Contradicted by the original poster'},
- {id:'DD-007',k:'leak',st:'outdated',cr:3,im:1,sp:false,d:'2025-09-10',x:1,
-  t:'Sample: early report overtaken by later events',
-  s:'Placeholder. Outdated claims are archived, not deleted.',src:'Earlier trade report',co:'Superseded'}
-];
-const IV = [
- {slug:'doom-stark',q:'Is Doctor Doom connected to Tony Stark beyond the face?',x:'Weighs the casting choice against official statements and any production evidence.'},
- {slug:'doom-goal',q:'What is Doom actually trying to accomplish?',x:'Separates what the marketing says from what the claims imply.'},
- {slug:'multiverse',q:'Is the multiverse being deliberately destroyed?',x:'Examines incursion mechanics across previous projects.'},
- {slug:'rogers',q:'What role does Steve Rogers play in the central conflict?',x:'Tracks every statement about his involvement and where each one comes from.'},
- {slug:'xmen',q:'Are the returning X-Men tied to incursions?',x:'Tests the connection claim against the Fox continuity.'},
- {slug:'secret-wars',q:'How does Doomsday lead into Secret Wars?',x:'Reconstructs the bridge using only sourced material.'}
-];
-const PARTS = ['The central theory','What the theory claims','Supporting evidence','Contradictory evidence','Relevant official statements','Alternative explanations','Current assessment','References and sources'];
+   cr = credibility 1-5 | im = importance 1-4 | sp = spoiler
+*/
+const D = [];
+const IV = [];
+const PARTS = [];
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
