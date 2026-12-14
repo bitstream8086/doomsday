@@ -152,3 +152,66 @@ a.card:hover{background:var(--raise)}
 .tl li::before{border-color:var(--doom)}.tl li.official::before{background:var(--doom)}
 @media (max-width:640px){.mask{right:1rem;width:11rem;opacity:.35}.count{gap:1.1rem}}
 @media (prefers-reduced-motion:reduce){.eye{animation:none}}
+
+
+
+/* ---- Research layer: source trails, focused theories and dossiers ---- */
+.eyebrow{display:block;font:.72rem/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--doom)}
+.hero .eyebrow{margin:0 0 1rem;max-width:none;font-size:.72rem}
+.hero p.when{max-width:none}
+.focus{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(14rem,.65fr);gap:2rem;padding:1.5rem;border:1px solid var(--rule);background:linear-gradient(120deg,rgba(35,75,49,.32),rgba(17,26,21,.8));border-left:3px solid var(--doom);margin-top:1rem}
+.focus h2{font:400 clamp(1.8rem,3.5vw,2.65rem)/1.08 var(--serif);max-width:23ch;margin:.5rem 0 1rem}
+.focus p{color:var(--ash);max-width:50rem;margin:.75rem 0}
+.focus aside{border-left:1px solid var(--rule);padding:0 0 0 1.5rem;align-self:center}
+.focus aside strong{display:block;font:400 1.65rem var(--serif);color:var(--brass);margin:.25rem 0}
+.focus aside p{font-size:.9rem;margin:0}
+.focus .more{display:inline-block;margin-top:.35rem}
+.red{border-radius:2px}
+body:not(.show) .red:not(.on){color:transparent;background:var(--paper);text-shadow:none}
+.entry h3 .red{line-height:1.25}
+.source-line{font-size:.82rem;color:var(--ash);margin:.35rem 0 0;line-height:1.6}
+.source-line a{color:var(--moss);text-decoration:none;border-bottom:1px dotted rgba(127,176,137,.5)}
+.source-line a:hover{color:var(--paper);border-color:var(--brass)}
+.assessment{margin:2rem 0 1.5rem;padding:1.25rem 1.5rem;background:var(--raise);border-left:2px solid var(--brass);max-width:54rem}
+.assessment p{font:400 1.35rem/1.45 var(--serif);margin:.45rem 0 0;color:var(--paper)}
+.back-link{display:inline-block;margin-top:2.25rem}
+.dossier{max-width:54rem;margin-top:1rem}
+.dossier section{grid-template-columns:2.7rem 1fr;gap:1.2rem}
+.dossier section p{color:var(--paper);max-width:48rem}
+.dossier .source-line{color:var(--ash)}
+.dossier h3{font-size:1.5rem}
+.method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.method-grid>div{border-top:1px solid var(--brass);padding-top:.7rem}
+.method-grid h3{font:400 1.3rem var(--serif);margin:0 0 .4rem}
+.method-grid p{font-size:.9rem;color:var(--ash);margin:0}
+.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:2rem 0}
+.evidence-card{background:linear-gradient(160deg,#162019,var(--ink));padding:1.35rem;display:flex;flex-direction:column;align-items:flex-start;min-height:13rem}
+.evidence-card h3{font:400 1.45rem/1.2 var(--serif);margin:.6rem 0}
+.evidence-card p{font-size:.92rem;color:var(--ash);margin:0 0 1rem}
+.evidence-card a{color:var(--doom);font-size:.9rem;text-decoration:none;margin-top:auto;border-bottom:1px dotted var(--moss)}
+.evidence-card a:hover{color:var(--paper)}
+.source-register{margin:2rem 0;border-top:1px solid var(--rule)}
+.source-record{display:grid;grid-template-columns:1fr;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--rule)}
+.source-record h3{font:400 1.45rem/1.2 var(--serif);margin:.35rem 0}
+.source-record h3 a{color:var(--paper);text-decoration:none}
+.source-record h3 a:hover{color:var(--brass)}
+.source-record p{color:var(--ash);margin:0;max-width:46rem;font-size:.92rem}
+.tools select{min-width:10rem}
+.empty{padding:1.5rem;border:1px dashed var(--rule);color:var(--ash)}
+.tl p{color:var(--ash);max-width:42rem;margin:.4rem 0 .7rem}
+.tl .st{display:inline-block}
+@media(max-width:800px){
+  .top{gap:1rem}
+  .top nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding:.15rem 0 .2rem;gap:1.1rem}
+  .top nav a{white-space:nowrap}
+  .focus{grid-template-columns:1fr;gap:1rem}
+  .focus aside{border-left:0;border-top:1px solid var(--rule);padding:1rem 0 0}
+  .method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .hero{padding-top:3rem;min-height:27rem}
+  .focus{padding:1rem}
+  .method-grid{grid-template-columns:1fr 1fr;gap:1rem}
+  .evidence-grid{grid-template-columns:1fr}
+  .meta{gap:.45rem .8rem}
+}
