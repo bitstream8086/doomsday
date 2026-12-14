@@ -104,11 +104,11 @@ setSp(saved);
 addEventListener('hashchange',route); route();
 
 /* ---------- release countdown ---------- */
-const RELEASE = new Date(2026,11,18,0,0,0);
+const RELEASE = new Date("2026-12-17T13:00:00+05:30");
 function tick(){
   const el=$('#cd'); if(!el) return;
   let s=Math.floor((RELEASE-new Date())/1000);
-  if(s<=0){el.innerHTML='<div><b>Now</b><span>in theaters</span></div>';return}
+  if(s<=0){el.innerHTML='<div><b>Now</b><span>screening time</span></div>';return}
   const p=[['days',86400],['hours',3600],['minutes',60],['seconds',1]];
   el.innerHTML=p.map(([n,v])=>{const x=Math.floor(s/v);s%=v;return `<div><b>${String(x).padStart(2,'0')}</b><span>${n}</span></div>`}).join('');
 }
@@ -304,4 +304,64 @@ views.timeline = () => head("Publication timeline", "When significant public evi
   ].map(x => '<li class="' + x[4] + '"><time>' + fmt(x[0]) + '</time><h3>' + x[1] + '</h3><p>' + red(x[2], true) + '</p><span class="st ' + (x[4] ? "confirmed" : "supported") + '">' + x[3] + '</span></li>').join("") + '</ol>';
 views.sources = () => head("Source register", "Sources are classified by proximity to the evidence. Primary material outranks commentary; independent repetition is not corroboration.") +
   '<div class="source-register">' + Object.values(R_SOURCES).map(s => '<article class="source-record"><div><span class="eyebrow">' + R_e(s.type) + ' · ' + R_e(s.date) + '</span><h3><a href="' + R_e(s.url) + '" target="_blank" rel="noopener noreferrer">' + R_e(s.name) + ' ↗</a></h3><p>' + red(R_e(s.note), true) + '</p></div></article>').join("") + '</div>';
+
+/* ---------- Doomsday cinematic front end ---------- */
+const R_MEDIA = [
+ {title:"Doctor Doom",kind:"CHARACTER STILL",caption:"Victor von Doom, as revealed in Marvel Studios’ official gallery.",src:"https://lumiere-a.akamaihd.net/v1/images/g_disneymovies_avengersdoomsday_dr_doom_6cc246af.jpeg?region=0%2C0%2C1300%2C730",alt:"Doctor Doom in green hood and metal armour, with figures behind him."},
+ {title:"The Latverian Witches",kind:"OFFICIAL STILL",caption:"The masked figures identified in Disney material as the Latverian Witches.",src:"https://lumiere-a.akamaihd.net/v1/images/g_disneymovies_avengers_doomsday_15_409f5c7c.jpeg?region=0%2C0%2C1300%2C730",alt:"The Latverian Witches standing in a dim green-lit hall."},
+ {title:"The collision of teams",kind:"OFFICIAL STILL",caption:"Avengers, Fantastic Four and other heroes assembled in one room.",src:"https://lumiere-a.akamaihd.net/v1/images/g_disneymovies_avengers_doomsday_1_9269927f.jpeg?region=0%2C0%2C1300%2C730",alt:"A large group of Avengers and Fantastic Four characters gathered in a high-tech room."},
+ {title:"Steve Rogers and Thor",kind:"OFFICIAL STILL",caption:"Two generations of the Avengers in the same frame.",src:"https://lumiere-a.akamaihd.net/v1/images/g_disneymovies_avengers_doomsday_8_05bacfcb.jpeg?region=0%2C0%2C1300%2C730",alt:"Steve Rogers reaching for Thor's hammer aboard a spacecraft."},
+ {title:"The Doom poster",kind:"KEY ART",caption:"Marvel Studios’ portrait-led Doomsday poster.",src:"https://lumiere-a.akamaihd.net/v1/images/g_movies_avengersdoomsday_final_poster_53e86aac.jpeg?region=0%2C0%2C1300%2C730",alt:"Close-up poster of Doctor Doom's metal mask and green hood."},
+ {title:"Mystique",kind:"OFFICIAL STILL",caption:"A returning face from another universe.",src:"https://lumiere-a.akamaihd.net/v1/images/g_disneymovies_avengers_doomsday_4_99d2c6b0.jpeg?region=0%2C0%2C1300%2C730",alt:"Mystique in blue skin and red hair holding a staff."},
+ {title:"The Fantastic Four",kind:"OFFICIAL STILL",caption:"The Fantastic Four among the wider gathering of heroes.",src:"https://lumiere-a.akamaihd.net/v1/images/g_disneymovies_avengers_doomsday_1_9269927f.jpeg?region=0%2C0%2C1300%2C730",alt:"The Fantastic Four standing with other heroes."},
+ {title:"Peggy Carter",kind:"OFFICIAL STILL",caption:"Peggy Carter in an image from the official film gallery.",src:"https://lumiere-a.akamaihd.net/v1/images/g_disneymovies_avengers_doomsday_13_1a170d61.jpeg?region=0%2C0%2C1300%2C730",alt:"Peggy Carter standing beside a vehicle."}
+];
+const R_MEDIA_SOURCE = "https://movies.disney.com/avengers-doomsday";
+const R_mediaCard = (m,n) => '<a class="media-card media-card--' + (n%3+1) + '" href="' + R_e(m.src) + '" target="_blank" rel="noopener noreferrer"><img src="' + R_e(m.src) + '" alt="' + R_e(m.alt) + '" loading="lazy" decoding="async"><span class="media-card__shade"></span><span class="media-card__meta"><small>' + R_e(m.kind) + '</small><b>' + R_e(m.title) + '</b><span>' + R_e(m.caption) + '</span></span><span class="media-card__open" aria-hidden="true">↗</span></a>';
+
+views[""] = () => {
+  const picks = ["doom-campaign","loki-steve","witches","magneto"].map(slug => IV.find(v => v.slug === slug)).filter(Boolean);
+  const artwork = [R_MEDIA[1],R_MEDIA[2],R_MEDIA[5]];
+  const hero = [
+    '<section class="doom-hero"><img class="doom-hero__image" src="', R_e(R_MEDIA[0].src), '" alt="" fetchpriority="high">',
+    '<div class="doom-hero__veil"></div><div class="doom-hero__grain"></div><div class="doom-hero__content">',
+    '<div class="doom-hero__topline"><span>LATVERIAN INTELLIGENCE / FIELD ARCHIVE</span><span>CLASSIFICATION: RESTRICTED</span></div>',
+    '<div class="doom-hero__titlemark"><span class="doom-sigil">D</span><span>DOOMSDAY INTELLIGENCE</span></div>',
+    '<h1>THE END<br><em>IS A BEGINNING.</em></h1>',
+    '<p class="doom-hero__dek">A source-led investigation into the collision of worlds, the rise of Victor von Doom, and the evidence hiding in plain sight.</p>',
+    '<div class="doom-hero__actions"><a class="doom-button doom-button--primary" href="#/media">WATCH THE FINAL TRAILER <span>↗</span></a><a class="doom-button doom-button--ghost" href="#/investigations/doom-campaign">OPEN THE DOSSIERS <span>→</span></a></div>',
+    '<div class="screening-clock"><div class="screening-clock__heading"><span>YOUR SCREENING</span><span>17 DEC 2026 / SRI LANKA</span></div>',
+    '<div class="count" id="cd" role="timer" aria-label="Countdown to 17 December 2026 at 1 PM Sri Lanka time"></div>',
+    '<div class="screening-clock__foot"><span>01:00 PM</span><span>UTC +05:30</span></div></div></div>',
+    '<div class="doom-hero__edition">THE MULTIVERSE FILES <span>VOL. 01</span></div><div class="doom-hero__vertical">VICTOR VON DOOM / THE COMING COLLISION</div></section>'
+  ].join("");
+  const ticker = '<div class="intel-ticker"><span class="intel-ticker__live"></span><b>INTELLIGENCE UPDATE</b><span>26 RECORDS</span><i></i><span>10 INVESTIGATION FILES</span><i></i><span>19 SOURCES</span><i></i><span>LAST REVIEWED 14 DEC 2026</span></div>';
+  const feature = [
+    '<section class="home-feature"><div class="home-feature__image"><img src="',R_e(R_MEDIA[4].src),'" alt="Official Avengers: Doomsday Doctor Doom poster" loading="lazy"><span>PRIMARY THREAT / SUBJECT 001</span></div>',
+    '<div class="home-feature__copy"><div class="eyebrow">LEAD INVESTIGATION / DD-018</div><h2>DOOM IS NOT<br>GATHERING AN ARMY.<br><em>HE IS CLEARING THE BOARD.</em></h2>',
+    '<p>Doctor Strange’s warning, Doom’s pursuit of Banner, and the absence of several major defenders suggest a strategic pattern: remove the people capable of understanding or stopping the incursions.</p>',
+    '<div class="home-feature__status"><span class="st supported">STRONGLY SUPPORTED CLUE</span><span>THEORY: INTENT REMAINS OPEN</span></div>',
+    '<a class="text-link" href="#/investigations/doom-campaign">READ THE FULL CASE FILE <b>→</b></a></div></section>'
+  ].join("");
+  const cases = '<section class="sec cinematic-section"><header><div><span class="eyebrow">THE INVESTIGATION</span><h2>Choose your thread.</h2></div><a href="#/investigations">ALL CASE FILES ↗</a></header><div class="case-grid">' +
+    picks.map((v,n)=>'<a class="case-tile case-tile--'+(n+1)+'" href="#/investigations/'+R_e(v.slug)+'"><span class="case-tile__number">FILE '+String(n+1).padStart(2,"0")+'</span><span class="case-tile__icon">'+["◈","⌘","✧","◉"][n]+'</span><h3>'+R_e(v.q)+'</h3><p>'+R_e(v.x)+'</p><span class="case-tile__open">OPEN FILE →</span></a>').join("") +
+    '</div></section>';
+  const gallery = '<section class="media-preview"><div class="media-preview__head"><div><span class="eyebrow">VISUAL INTELLIGENCE</span><h2>Frames from the collision.</h2><p>Official stills and key art. Every image opens at its original source.</p></div><a class="text-link" href="#/media">ENTER THE MEDIA ROOM →</a></div><div class="media-preview__grid">' +
+    artwork.map((m,n)=>R_mediaCard(m,n)).join("") + '</div></section>';
+  const latest = R_section("Evidence, not noise",'<div class="list">'+[...D].filter(x=>x.im>=3 && x.st!=="outdated").sort(byImp).slice(0,4).map(R_entry).join("")+'</div>',["#/leaks","OPEN ARCHIVE"]);
+  const pledge = '<section class="source-pledge"><span class="source-pledge__seal">DI</span><div><span class="eyebrow">THE ARCHIVE RULE</span><h2>Every claim has a source.<br>Every theory has an exit.</h2><p>Official material, reported information, leaked claims and original inference stay visibly separate. When the evidence changes, the assessment changes with it.</p></div><a class="text-link" href="#/sources">READ THE SOURCE REGISTER →</a></section>';
+  return hero + ticker + feature + cases + gallery + '<section class="sec"><header><div><span class="eyebrow">LATEST INTELLIGENCE</span><h2>Recent findings.</h2></div></header>'+latest+'</section>' + pledge;
+};
+
+views.media = () => head("Media room","Official trailers, released clips, posters and stills. Visual material is presented as evidence, not as proof of every theory.") +
+  '<section class="media-feature"><div class="media-feature__heading"><span class="eyebrow">MARVEL STUDIOS / OFFICIAL VIDEO</span><span class="media-feature__duration">FINAL TRAILER · 03:15</span></div>' +
+  '<div class="media-video"><iframe src="https://www.youtube-nocookie.com/embed/hGaXQ8L_Z28?rel=0" title="Marvel Studios Avengers: Doomsday official final trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>' +
+  '<div class="media-feature__caption"><div><h2>The final trailer.</h2><p>Watch the official release, then use the investigations to separate what the footage shows from what its editing suggests.</p></div><a class="doom-button doom-button--primary" href="https://press.disney.co.uk/news/final-trailer-and-poster-for-avengers-doomsday-are-here" target="_blank" rel="noopener noreferrer">TRAILER SOURCE ↗</a></div></section>' +
+  '<section class="sec media-clips"><header><div><span class="eyebrow">OFFICIAL CLIPS</span><h2>More transmissions.</h2></div></header><div class="clip-grid">' +
+  '<a href="https://video.disney.com/watch/avengers-doomsday-official-clip-we-ve-got-trust-issues-6623d2b242bc548631e50a15" target="_blank" rel="noopener noreferrer"><span>00:48 / OFFICIAL CLIP</span><b>“We’ve Got Trust Issues”</b><small>Open on Disney Video ↗</small></a>' +
+  '<a href="https://video.disney.com/watch/avengers-doomsday-official-clip-thor-and-steve-662121f4397f1deb74851fcd" target="_blank" rel="noopener noreferrer"><span>00:47 / OFFICIAL CLIP</span><b>“Thor &amp; Steve”</b><small>Open on Disney Video ↗</small></a>' +
+  '<a href="https://video.disney.com/watch/avengers-doomsday-special-look-in-theaters-december-18-6590e687598031d27d85088d" target="_blank" rel="noopener noreferrer"><span>02:09 / SPECIAL LOOK</span><b>“He used to be different.”</b><small>Open on Disney Video ↗</small></a>' +
+  '</div></section><section class="sec"><header><div><span class="eyebrow">OFFICIAL IMAGE GALLERY</span><h2>Faces of the crisis.</h2></div><a href="' + R_MEDIA_SOURCE + '" target="_blank" rel="noopener noreferrer">DISNEY FILM PAGE ↗</a></header>' +
+  '<div class="media-gallery">' + R_MEDIA.map(R_mediaCard).join("") + '</div><p class="media-credit">Images © Marvel Studios / Disney. Images are remotely embedded from Disney-hosted media and open at their original source.</p></section>';
+
 route();
