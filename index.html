@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11120f"><meta name="description" content="An evidence-led Avengers: Doomsday intelligence archive.">
+<title>DOOMSDAY / Intelligence Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><script src="data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">D</span><span>DOOMSDAY <i>/ INTELLIGENCE</i></span></a><nav><a href="#signals">Signals</a><a href="#dossiers">Dossiers</a><a href="#standard">Our standard</a></nav><span class="edition"><b></b> FIELD ARCHIVE / 001</span></header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><p class="eyebrow"><span></span> AN INDEPENDENT RESEARCH ARCHIVE <small>DECEMBER 2026 / 001</small></p>
+ <h1>THE STORY<br>ISN'T <em>SETTLED.</em></h1>
+ <p class="intro">Leaks. Evidence. Contradictions. Theories worth examining.<br>An evolving record of what may be coming in <strong>Avengers: Doomsday.</strong></p>
+ <div class="actions"><a class="button" href="#signals">Explore the intelligence <b>↘</b></a><a class="quiet-link" href="#standard">How claims are assessed ↗</a></div>
+ </div>
+ <div class="hero-art" aria-label="Abstract fractured archive insignia"><div class="coordinates">LAT 48°51' N<br>LON 2°21' E</div><div class="ring ring-a"></div><div class="ring ring-b"></div><div class="shard"></div><div class="sigil">D<span>Ø</span></div><div class="art-stamp">DOOMSDAY<br>12.18.26</div><div class="art-caption">MULTIVERSE EVENT / STATUS: DEVELOPING</div></div>
+ <div class="hero-foot"><span>01 / THE BRIEFING</span><span>INFORMATION IS NOT CONFIRMATION</span><span>SCROLL TO INVESTIGATE ↓</span></div>
+</section>
+<div class="ticker"><span>TRACE THE SOURCE</span><b>✳</b><span>SEPARATE FACT FROM THEORY</span><b>✳</b><span>KEEP THE CONTRADICTIONS</span><b>✳</b><span>NO FILLER. NO FALSE CERTAINTY.</span></div>
+<section class="section" id="signals"><div class="section-head"><div><p class="eyebrow">02 / INCOMING INFORMATION</p><h2>THE SIGNAL <em>BOARD</em></h2></div><p class="section-note">A curated record of developments, reports and open questions. Every entry carries its source and evidence classification.</p></div>
+ <div class="tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search claims, subjects, sources…" aria-label="Search the archive"></label><div class="filters" aria-label="Filter records"><button class="selected" data-filter="all">All signals</button><button data-filter="official">Official</button><button data-filter="reported">Reported</button><button data-filter="unverified">Unverified</button></div></div>
+ <div class="signal-list" id="signal-list" aria-live="polite"></div><p class="empty" id="empty" hidden>No matching records. Try another search.</p><div class="section-foot"><span id="count">0 RECORDS</span><span>CLAIMS ARE UPDATED AS EVIDENCE CHANGES</span></div>
+</section>
+<section class="section dossier-section" id="dossiers"><div class="section-head"><div><p class="eyebrow">03 / OPEN QUESTIONS</p><h2>UNDER <em>INVESTIGATION</em></h2></div><p class="section-note">Research directions, not conclusions. These questions will become full dossiers as evidence is collected and tested.</p></div>
+ <div class="dossier-grid">
+ <article class="dossier"><div class="dossier-top"><span>DOSSIER 001</span><span>● OPEN QUESTION</span></div><div class="dossier-art green"><b>D / 01</b><i>＋</i></div><p class="eyebrow">IDENTITY / MOTIVE</p><h3>What does Doom actually want?</h3><p>The central motivation is the most consequential unknown. Separate what the official material establishes from what comics history encourages us to assume.</p><a href="https://movies.disney.com/avengers-doomsday" target="_blank" rel="noreferrer">Examine the official record ↗</a></article>
+ <article class="dossier"><div class="dossier-top"><span>DOSSIER 002</span><span>● OPEN QUESTION</span></div><div class="dossier-art rust"><b>M / 02</b><i>＋</i></div><p class="eyebrow">MULTIVERSE / CONSEQUENCES</p><h3>Why these universes?</h3><p>The announced premise brings heroes from distinct universes into collision. What evidence points to the mechanism and its stakes?</p><a href="https://movies.disney.com/avengers-doomsday" target="_blank" rel="noreferrer">Review the official premise ↗</a></article>
+ <article class="dossier"><div class="dossier-top"><span>DOSSIER 003</span><span>● OPEN QUESTION</span></div><div class="dossier-art blue"><b>S / 03</b><i>＋</i></div><p class="eyebrow">STRUCTURE / SECRET WARS</p><h3>What must Doomsday set up?</h3><p>Which threads need resolution, which can carry forward, and which connections are only audience expectation?</p><a href="https://movies.disney.com/avengers-doomsday" target="_blank" rel="noreferrer">Examine the confirmed setup ↗</a></article>
+ </div>
+</section>
+<section class="standard" id="standard"><div class="standard-inner"><div><p class="eyebrow">04 / EDITORIAL STANDARD</p><h2>INTERESTING<br>IS NOT THE SAME<br>AS <em>TRUE.</em></h2></div><div class="standard-copy"><p class="standard-lead">Popularity is not evidence. Repetition is not corroboration. An anonymous post does not become reliable because a dozen accounts repeat it.</p><div class="rule"><span>01</span><div><strong>Trace the origin</strong><p>Link to the earliest accessible source, not merely an article repeating it.</p></div></div><div class="rule"><span>02</span><div><strong>Label the certainty</strong><p>Official, reported and unverified material must never look interchangeable.</p></div></div><div class="rule"><span>03</span><div><strong>Preserve contradictions</strong><p>Record what challenges a theory. Update claims without erasing their history.</p></div></div></div></div></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">D</span><span>DOOMSDAY <i>/ INTELLIGENCE</i></span></a><p>Independent fan research. Not affiliated with Marvel Studios, Disney or any rights holder.</p><small>ARCHIVE STATUS: DEVELOPING<br>BUILT FOR CURIOSITY, NOT CERTAINTY.</small></footer>
+</body></html>
